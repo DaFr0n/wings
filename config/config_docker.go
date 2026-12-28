@@ -17,19 +17,19 @@ import (
 
 type dockerNetworkInterfaces struct {
 	V4 struct {
-		Subnet  string `default:"172.18.0.0/16"`
-		Gateway string `default:"172.18.0.1"`
+		Subnet  string `default:"10.16.5.0/24"`
+		Gateway string `default:"10.16.5.1"`
 	}
 	V6 struct {
-		Subnet  string `default:"fdba:17c8:6c94::/64"`
-		Gateway string `default:"fdba:17c8:6c94::1011"`
+		Subnet  string `default:"fd00:10:16:5::/64"`
+		Gateway string `default:"fd00:10:16:5::1"`
 	}
 }
 
 type DockerNetworkConfiguration struct {
 	// The interface that should be used to create the network. Must not conflict
 	// with any other interfaces in use by Docker or on the system.
-	Interface string `default:"172.18.0.1" json:"interface" yaml:"interface"`
+	Interface string `default:"10.16.5.1" json:"interface" yaml:"interface"`
 
 	// The DNS settings for containers.
 	Dns []string `default:"[\"1.1.1.1\", \"1.0.0.1\"]"`
@@ -37,11 +37,11 @@ type DockerNetworkConfiguration struct {
 	// The name of the network to use. If this network already exists it will not
 	// be created. If it is not found, a new network will be created using the interface
 	// defined.
-	Name       string                  `default:"pelican_nw"`
+	Name       string                  `default:"pelican_net"`
 	ISPN       bool                    `default:"false" yaml:"ispn"`
-	IPv6       bool                    `default:"true" yaml:"IPv6"`
+	IPv6       bool                    `default:"false" yaml:"IPv6"`
 	Driver     string                  `default:"bridge"`
-	Mode       string                  `default:"pelican_nw" yaml:"network_mode"`
+	Mode       string                  `default:"pelican_net" yaml:"network_mode"`
 	IsInternal bool                    `default:"false" yaml:"is_internal"`
 	EnableICC  bool                    `default:"true" yaml:"enable_icc"`
 	NetworkMTU int64                   `default:"1500" yaml:"network_mtu"`

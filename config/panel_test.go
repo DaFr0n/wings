@@ -83,7 +83,7 @@ func TestPanelConfigurationAppliesEveryPanelKey(t *testing.T) {
 		"docker.network.interface":             "172.20.0.1",
 		"docker.network.dns":                   []string{"9.9.9.9"},
 		"docker.network.ispn":                  true,
-		"docker.network.IPv6":                  false,
+		"docker.network.IPv6":                  true,
 		"docker.network.interfaces.v4.subnet":  "172.20.0.0/16",
 		"docker.network.interfaces.v4.gateway": "172.20.0.1",
 		"docker.network.interfaces.v6.subnet":  "fd00:1::/64",

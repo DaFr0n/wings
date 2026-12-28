@@ -163,19 +163,19 @@ type RemoteQueryConfiguration struct {
 // SystemConfiguration defines basic system configuration settings.
 type SystemConfiguration struct {
 	// The root directory where all of the pelican data is stored at.
-	RootDirectory string `default:"/var/lib/pelican" json:"-" yaml:"root_directory"`
+	RootDirectory string `default:"/mnt/user/appdata/pelican-wing" json:"-" yaml:"root_directory"`
 
 	// Directory where logs for server installations and other wings events are logged.
-	LogDirectory string `default:"/var/log/pelican" json:"-" yaml:"log_directory"`
+	LogDirectory string `default:"/mnt/user/appdata/pelican-wing/log" json:"-" yaml:"log_directory"`
 
 	// Directory where the server data is stored at.
-	Data string `default:"/var/lib/pelican/volumes" json:"-" yaml:"data"`
+	Data string `default:"/mnt/user/appdata/pelican-wing/data" json:"-" yaml:"data"`
 
 	// Directory where server archives for transferring will be stored.
-	ArchiveDirectory string `default:"/var/lib/pelican/archives" json:"-" yaml:"archive_directory"`
+	ArchiveDirectory string `default:"/mnt/user/appdata/pelican-wing/data/archives" json:"-" yaml:"archive_directory"`
 
 	// Directory where local backups will be stored on the machine.
-	BackupDirectory string `default:"/var/lib/pelican/backups" json:"-" yaml:"backup_directory"`
+	BackupDirectory string `default:"/mnt/user/appdata/pelican-wing/data/backups" json:"-" yaml:"backup_directory"`
 
 	// TmpDirectory specifies where temporary files for pelican installation processes
 	// should be created. This supports environments running docker-in-docker.
@@ -215,7 +215,7 @@ type SystemConfiguration struct {
 		// at /etc/passwd to resolve missing user/group issues inside the container
 		Passwd struct {
 			Enable    bool   `json:"enable" yaml:"enable" default:"true"`
-			Directory string `json:"directory" yaml:"directory" default:"/etc/pelican"`
+			Directory string `json:"directory" yaml:"directory" default:"/tmp/pelican"`
 		} `json:"passwd" yaml:"passwd"`
 	} `json:"user" yaml:"user"`
 
@@ -226,7 +226,7 @@ type SystemConfiguration struct {
 		// This is enabled by default
 		Enable bool `json:"enable" yaml:"enable" default:"true"`
 		// FilePath is the full path to the machine-id file that will be generated and mounted
-		Directory string `json:"directory" yaml:"directory" default:"/etc/pelican/machine-id"`
+		Directory string `json:"directory" yaml:"directory" default:"/tmp/pelican/machine-id"`
 	} `json:"machine_id" yaml:"machine_id"`
 
 	// The amount of time in seconds that can elapse before a server's disk space calculation is
