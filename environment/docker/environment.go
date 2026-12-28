@@ -22,6 +22,8 @@ type Metadata struct {
 	Image string
 	// Name is the display name of the server.
 	Name string
+	// Egg is the UUID of the egg the server uses.
+	Egg  string
 	Stop remote.ProcessStopConfiguration
 }
 
@@ -204,6 +206,14 @@ func (e *Environment) SetName(n string) {
 	defer e.mu.Unlock()
 
 	e.meta.Name = n
+}
+
+// SetEgg sets the UUID of the egg the server uses.
+func (e *Environment) SetEgg(id string) {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+
+	e.meta.Egg = id
 }
 
 func (e *Environment) State() string {

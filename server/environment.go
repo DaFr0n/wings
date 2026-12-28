@@ -18,6 +18,7 @@ func DockerEnvironmentFactory(s *Server, cfg *environment.Configuration) (enviro
 	meta := docker.Metadata{
 		Image: s.Config().Container.Image,
 		Name:  s.Config().Meta.Name,
+		Egg:   s.Config().Egg.ID,
 	}
 	return docker.New(s.ID(), &meta, cfg)
 }

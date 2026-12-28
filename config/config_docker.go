@@ -96,6 +96,11 @@ type DockerConfiguration struct {
 	// their server, so stop all servers before downgrading.
 	ContainerNaming string `default:"uuid" json:"container_naming" yaml:"container_naming"`
 
+	// UnraidIcons shows the icon a server has on the Panel, or otherwise the icon of its
+	// egg, for its container in Unraid. An icon label set for the server on the Panel
+	// takes precedence.
+	UnraidIcons bool `default:"true" json:"unraid_icons" yaml:"unraid_icons"`
+
 	// Registries .
 	Registries map[string]RegistryConfiguration `json:"registries" yaml:"registries"`
 

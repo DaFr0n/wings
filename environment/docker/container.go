@@ -438,6 +438,9 @@ func (e *Environment) Create() error {
 	name := containerName(cfg.Docker.ContainerNaming, e.meta.Name, e.Id)
 	e.mu.RUnlock()
 
+	// The container config refers to the same map, so this also applies to it.
+	e.setUnraidIcon(ctx, name, labels)
+
 	// Pass the networkings configuration or nil if none required
 	if _, err := e.client.ContainerCreate(ctx, client.ContainerCreateOptions{
 		Config:           conf,

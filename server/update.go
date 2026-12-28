@@ -43,6 +43,11 @@ func (s *Server) SyncWithEnvironment() {
 		e.SetName(cfg.Meta.Name)
 	}
 
+	// Used to find the icon of the server the next time the environment is created.
+	if e, ok := s.Environment.(interface{ SetEgg(string) }); ok {
+		e.SetEgg(cfg.Egg.ID)
+	}
+
 	// If build limits are changed, environment variables also change. Plus, any modifications to
 	// the startup command also need to be properly propagated to this environment.
 	s.Environment.Config().SetEnvironmentVariables(s.GetEnvironmentVariables())
