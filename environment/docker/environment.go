@@ -30,9 +30,12 @@ var _ environment.ProcessEnvironment = (*Environment)(nil)
 type Environment struct {
 	mu sync.RWMutex
 
-	// The public identifier for this environment. In this case it is the Docker container
-	// name that will be used for all instances created under it.
+	// The public identifier for this environment, which is the server UUID. Use ref to
+	// reference the container in calls to the Docker API.
 	Id string
+
+	// The ID of the current container, if known. Guarded by mu.
+	containerID string
 
 	// The environment configuration.
 	Configuration *environment.Configuration
@@ -88,7 +91,7 @@ func New(id string, m *Metadata, c *environment.Configuration) (*Environment, er
 		emitter:       events.NewBus(),
 	}
 
-	return e, nil
+	return e, e.findContainer(context.Background())
 }
 
 func (e *Environment) log() *log.Entry {

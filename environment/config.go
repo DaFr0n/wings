@@ -5,6 +5,7 @@ import (
 )
 
 type Settings struct {
+	Name        string
 	Mounts      []Mount
 	Allocations Allocations
 	Limits      Limits
@@ -43,6 +44,14 @@ func (c *Configuration) SetEnvironmentVariables(ev []string) {
 	c.mu.Lock()
 	c.environmentVariables = ev
 	c.mu.Unlock()
+}
+
+// Name returns the display name of the server.
+func (c *Configuration) Name() string {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+
+	return c.settings.Name
 }
 
 // Returns the limits assigned to this environment.

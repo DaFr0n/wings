@@ -77,12 +77,12 @@ func (e *Environment) ContainerInspect(ctx context.Context) (container.InspectRe
 	// wrong for now it is easy enough for people to switch back to the older method
 	// of fetching stats.
 	if !fastEnabled {
-		res, err := e.client.ContainerInspect(ctx, e.Id, client.ContainerInspectOptions{})
+		res, err := e.client.ContainerInspect(ctx, e.ref(), client.ContainerInspectOptions{})
 		return res.Container, err
 	}
 
 	var st container.InspectResponse
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "http://"+cli.host+"/containers/"+e.Id+"/json", nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "http://"+cli.host+"/containers/"+e.ref()+"/json", nil)
 	if err != nil {
 		return st, errors.WithStack(err)
 	}

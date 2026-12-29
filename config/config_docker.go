@@ -78,6 +78,16 @@ type DockerConfiguration struct {
 	// Domainname is the Docker domainname for all containers.
 	Domainname string `default:"" json:"domainname" yaml:"domainname"`
 
+	// ContainerNaming is what server containers are named after: "uuid" for the UUID of
+	// the server, or "name" for its name followed by its short UUID. Changes apply the
+	// next time a server is started.
+	//
+	// Earlier versions of Wings cannot find containers named after their server. Before
+	// downgrading, stop all servers and remove their containers:
+	//
+	//	docker ps -aq --filter label=pelican.server.uuid | xargs -r docker rm
+	ContainerNaming string `default:"uuid" json:"container_naming" yaml:"container_naming"`
+
 	// Registries .
 	Registries map[string]RegistryConfiguration `json:"registries" yaml:"registries"`
 

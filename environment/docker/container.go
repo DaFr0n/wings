@@ -80,7 +80,7 @@ func (e *Environment) Attach(ctx context.Context) error {
 	}
 
 	// Set the stream again with the container.
-	st, err := e.client.ContainerAttach(ctx, e.Id, opts)
+	st, err := e.client.ContainerAttach(ctx, e.ref(), opts)
 	if err != nil {
 		return errors.WrapIf(err, "environment/docker: error while attaching to container")
 	}
@@ -264,7 +264,7 @@ func (e *Environment) InSituUpdate() error {
 	// for removing memory limits, a container must be re-created.
 	//
 	// @see https://github.com/moby/moby/issues/41946
-	if _, err := e.client.ContainerUpdate(ctx, e.Id, client.ContainerUpdateOptions{
+	if _, err := e.client.ContainerUpdate(ctx, e.ref(), client.ContainerUpdateOptions{
 		Resources: new(e.Configuration.Limits().AsContainerResources()),
 	}); err != nil {
 		return errors.Wrap(err, "environment/docker: could not update container")
@@ -320,13 +320,14 @@ func (e *Environment) Create() error {
 
 	// Merge user-provided labels with system labels
 	confLabels := e.Configuration.Labels()
-	labels := make(map[string]string, 2+len(confLabels))
+	labels := make(map[string]string, 3+len(confLabels))
 
 	for key := range confLabels {
 		labels[key] = confLabels[key]
 	}
 	labels["Service"] = "Pelican"
 	labels["ContainerType"] = "server_process"
+	labels[serverUuidLabel] = e.Id
 
 	conf := &container.Config{
 		Hostname:     e.Id,
@@ -431,14 +432,16 @@ func (e *Environment) Create() error {
 		netConf = nc
 	}
 	// Pass the networkings configuration or nil if none required
-	if _, err := e.client.ContainerCreate(ctx, client.ContainerCreateOptions{
+	res, err := e.client.ContainerCreate(ctx, client.ContainerCreateOptions{
 		Config:           conf,
 		HostConfig:       hostConf,
 		NetworkingConfig: netConf,
-		Name:             e.Id,
-	}); err != nil {
+		Name:             e.containerName(),
+	})
+	if err != nil {
 		return errors.Wrap(err, "environment/docker: failed to create container")
 	}
+	e.setContainerID(res.ID)
 
 	return nil
 }
@@ -449,7 +452,7 @@ func (e *Environment) Destroy() error {
 	// We set it to stopping than offline to prevent crash detection from being triggered.
 	e.SetState(environment.ProcessStoppingState)
 
-	_, err := e.client.ContainerRemove(context.Background(), e.Id, client.ContainerRemoveOptions{
+	_, err := e.client.ContainerRemove(context.Background(), e.ref(), client.ContainerRemoveOptions{
 		RemoveVolumes: true,
 		RemoveLinks:   false,
 		Force:         true,
@@ -552,7 +555,7 @@ func containsStopCommand(c, stop string) bool {
 // is running or not, it will simply try to read the last X bytes of the file
 // and return them.
 func (e *Environment) Readlog(lines int) ([]string, error) {
-	r, err := e.client.ContainerLogs(context.Background(), e.Id, client.ContainerLogsOptions{
+	r, err := e.client.ContainerLogs(context.Background(), e.ref(), client.ContainerLogsOptions{
 		ShowStdout: true,
 		ShowStderr: true,
 		Tail:       strconv.Itoa(lines),

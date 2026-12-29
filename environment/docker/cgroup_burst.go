@@ -158,7 +158,7 @@ func (e *Environment) applyCpuBurst(ctx context.Context) {
 	// applyCpuBurst applies the configured CFS burst to the environment's container
 	// using the same CPU quota that is applied to the container itself.
 	quota := e.Configuration.Limits().AsContainerResources().CPUQuota
-	SetCpuBurst(ctx, e.client, e.Id, quota)
+	SetCpuBurst(ctx, e.client, e.ref(), quota)
 }
 
 // clearCpuBurst zeroes the CFS burst for the given container process. This must

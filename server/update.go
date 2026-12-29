@@ -23,6 +23,7 @@ func (s *Server) SyncWithEnvironment() {
 
 	// Update the environment settings using the new information from this server.
 	s.Environment.Config().SetSettings(environment.Settings{
+		Name:        cfg.Meta.Name,
 		Mounts:      s.Mounts(),
 		Allocations: cfg.Allocations,
 		Limits:      cfg.Build,

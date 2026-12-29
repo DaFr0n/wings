@@ -322,6 +322,7 @@ func (m *Manager) InitServer(uuid string, data remote.ServerConfigurationRespons
 	}
 
 	settings := environment.Settings{
+		Name:        s.cfg.Meta.Name,
 		Mounts:      s.Mounts(),
 		Allocations: s.cfg.Allocations,
 		Limits:      s.cfg.Build,
